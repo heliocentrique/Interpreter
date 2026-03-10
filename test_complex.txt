@@ -1,0 +1,35 @@
+max = 0;
+min = 0;
+n = 0;
+compteur = 0;
+valeurCourante = 0;
+ecrire(1000);
+lire(n);
+SI n > 0 ALORS
+  ecrire(2000);
+  lire(valeurCourante);
+  max = valeurCourante;
+  min = valeurCourante;
+  compteur = 1;
+  TANTQUE compteur < n FAIRE
+    ecrire(3000);
+    lire(valeurCourante);
+    SI valeurCourante > max ALORS
+      max = valeurCourante;
+    SINON
+      SI valeurCourante < min ALORS
+         min = valeurCourante;
+      SINON
+      FSI;
+    FSI;
+    compteur = compteur + 1;
+  FINTQ; 
+  ecrire(8000);
+  ecrire(min);
+  ecrire(9000);
+  ecrire(max);
+SINON
+  ecrire(5000);
+  ecrire(n);
+FSI;
+ecrire(9999);

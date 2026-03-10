@@ -1,0 +1,6 @@
+~ Test affichage
+afficher('Bonjour !');
+x = 10;
+afficher('La valeur de x est:'); ~ Note: on ne peut pas encore afficher x directement ici
+ecrire(x);
+afficher('Fin du test.');

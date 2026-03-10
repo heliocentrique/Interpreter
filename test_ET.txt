@@ -1,0 +1,24 @@
+a = 1;
+b = 0;
+
+SI (a == 1) ET (a != 0) ALORS
+  ecrire(11);
+FSI;
+
+SI (a == 1) ET (b == 1) ALORS
+  ecrire(999);
+SINON
+  ecrire(12);
+FSI;
+
+SI (b == 1) ET (a == 1) ALORS
+  ecrire(999);
+SINON
+  ecrire(13);
+FSI;
+
+SI (b == 1) ET (b != 0) ALORS
+  ecrire(999);
+SINON
+  ecrire(14);
+FSI;

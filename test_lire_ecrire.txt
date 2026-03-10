@@ -1,0 +1,4 @@
+lire(a);
+lire(b);
+c = a / b;
+ecrire(c);

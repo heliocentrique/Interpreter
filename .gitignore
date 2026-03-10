@@ -1,0 +1,10 @@
+
+*.o
+calculette
+test_lexeme
+
+
+*.tar
+*.tar.gz
+
+.nfs*

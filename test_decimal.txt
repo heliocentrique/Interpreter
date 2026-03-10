@@ -1,0 +1,6 @@
+~ Test decimal avec point
+a = 12.75;
+b = 0.5;
+c = a * b;
+ecrire(c); ~ Devrait afficher 6.375
+afficher('Test avec point ok.');

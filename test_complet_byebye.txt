@@ -1,0 +1,221 @@
+~ --------------------------------------------------
+~ FICHIER DE TEST COMPLET POUR L'INTERPRETEUR INF404
+~ Version Corrigée pour Conditions Logiques
+~ --------------------------------------------------
+
+afficher('--- Debut du Test Complet ---');
+
+~ ==================================
+afficher('--- Section 1: Commentaires et Afficher ---');
+~ Ceci est un commentaire sur une ligne entiere.
+afficher('Test Afficher: Message standard.');
+x = 1; ~ Commentaire en fin de ligne.
+afficher('Test Afficher: Message vide ci-dessous:');
+afficher('');
+afficher('Test Afficher: Message avec espaces ->   <-');
+afficher('--- Fin Section 1 ---');
+
+
+~ ==================================
+afficher('--- Section 2: Variables et Arithmetique ---');
+val_int = 10;
+val_float = 20.5;
+afficher('Variables initiales:');
+ecrire(val_int);      ~ Doit afficher 10
+ecrire(val_float);    ~ Doit afficher 20.5
+
+somme = val_int + val_float + 5.5; ~ 10 + 20.5 + 5.5 = 36.0
+diff = val_float - val_int;        ~ 20.5 - 10 = 10.5
+prod = val_int * 3.0;              ~ 10 * 3.0 = 30.0
+quot = val_float / 2.0;            ~ 20.5 / 2.0 = 10.25
+
+afficher('Resultats arithmetiques simples:');
+ecrire(somme); ~ 36.0
+ecrire(diff);  ~ 10.5
+ecrire(prod);  ~ 30.0
+ecrire(quot);  ~ 10.25
+
+~ Test Priorites et Parentheses
+calcul_priorite = 2.0 + 3.0 * 4.0; ~ 2.0 + 12.0 = 14.0
+calcul_parenthese = (2.0 + 3.0) * 4.0; ~ 5.0 * 4.0 = 20.0
+calcul_complexe = (val_int + 5.0) * (val_float - 18.5) / 2.0; ~ (15.0 * 2.0) / 2.0 = 15.0
+
+afficher('Resultats priorites/parentheses:');
+ecrire(calcul_priorite);    ~ 14.0
+ecrire(calcul_parenthese);  ~ 20.0
+ecrire(calcul_complexe);    ~ 15.0
+
+~ Test division par zero (doit normalement arreter le programme ou afficher une erreur)
+afficher('Tentative de division par zero (attendre erreur)...');
+denom_zero = 0.0;
+~ resultat_div_zero = 100.0 / denom_zero; ~ Decommenter pour tester l'erreur
+~ ecrire(resultat_div_zero);
+afficher('...Fin tentative division par zero.');
+afficher('--- Fin Section 2 ---');
+
+
+~ ==================================
+afficher('--- Section 3: Lire et Ecrire ---');
+afficher('Entrez une valeur numerique (ex: 123.45):');
+lire(valeur_lue);
+afficher('Vous avez entre:');
+ecrire(valeur_lue);
+valeur_lue_modifiee = valeur_lue + 10.0;
+afficher('Valeur lue + 10.0:');
+ecrire(valeur_lue_modifiee);
+afficher('--- Fin Section 3 ---');
+
+
+~ ==================================
+afficher('--- Section 4: Conditions (SI/ALORS/SINON) et Comparaisons ---');
+test_val = 50.0;
+bool_vrai = 1;
+bool_faux = 0;
+
+afficher('Test SI simple (condition vraie):');
+SI test_val > 25.0 ALORS
+  afficher(' -> VRAI: test_val > 25.0');
+FSI;
+
+afficher('Test SI simple (condition fausse):');
+SI test_val < 0.0 ALORS
+  afficher(' -> ERREUR SI: test_val ne devrait pas etre < 0.0');
+FSI;
+
+afficher('Test SI/SINON (condition vraie):');
+SI test_val == 50.0 ALORS
+  afficher(' -> VRAI: test_val == 50.0');
+SINON
+  afficher(' -> ERREUR SINON: test_val devrait etre == 50.0');
+FSI;
+
+afficher('Test SI/SINON (condition fausse):');
+SI test_val != 50.0 ALORS
+  afficher(' -> ERREUR SI: test_val devrait etre == 50.0');
+SINON
+  afficher(' -> VRAI: test_val != 50.0 est faux');
+FSI;
+
+afficher('Test SI Imbriques:');
+SI test_val >= 50.0 ALORS
+  afficher(' -> test_val >= 50.0 (OK)');
+  SI bool_vrai == 1 ALORS  ~ Utilisation directe de la comparaison == 1
+     afficher(' -> bool_vrai == 1 (OK)');
+     SI bool_faux != 0 ALORS ~ Utilisation de != 0 (OK car != est un opérateur de comparaison)
+        afficher(' -> ERREUR SI: bool_faux devrait etre 0');
+     SINON
+        afficher(' -> bool_faux != 0 est faux (OK)');
+     FSI;
+  SINON
+     afficher(' -> ERREUR SINON: bool_vrai devrait etre 1');
+  FSI;
+SINON
+  afficher(' -> ERREUR SINON: test_val devrait etre >= 50.0');
+FSI;
+
+afficher('Tests autres comparaisons:');
+SI 10 <= 10 ALORS afficher(' -> 10 <= 10 (OK)'); FSI;
+SI 11 <= 10 ALORS afficher(' -> ERREUR SI: 11 <= 10'); SINON afficher(' -> 11 <= 10 est faux (OK)'); FSI;
+SI 10 >= 10 ALORS afficher(' -> 10 >= 10 (OK)'); FSI;
+SI 9 >= 10 ALORS afficher(' -> ERREUR SI: 9 >= 10'); SINON afficher(' -> 9 >= 10 est faux (OK)'); FSI;
+SI 5 < 6 ALORS afficher(' -> 5 < 6 (OK)'); FSI;
+SI 6 < 5 ALORS afficher(' -> ERREUR SI: 6 < 5'); SINON afficher(' -> 6 < 5 est faux (OK)'); FSI;
+afficher('--- Fin Section 4 ---');
+
+
+~ ==================================
+afficher('--- Section 5: Operateurs Logiques (ET/OU/NON) ---');
+vrai = 1; ~ Utiliser 1.0 pour vrai, 0.0 pour faux (convention)
+faux = 0;
+
+afficher('Test ET:');
+SI (vrai == 1) ET (vrai == 1) ALORS afficher(' -> vrai ET vrai (OK)'); FSI;
+SI (vrai == 1) ET (faux == 1) ALORS afficher(' -> ERREUR SI: vrai ET faux'); SINON afficher(' -> vrai ET faux est faux (OK)'); FSI;
+SI (faux == 1) ET (vrai == 1) ALORS afficher(' -> ERREUR SI: faux ET vrai'); SINON afficher(' -> faux ET vrai est faux (OK)'); FSI;
+SI (faux == 1) ET (faux == 1) ALORS afficher(' -> ERREUR SI: faux ET faux'); SINON afficher(' -> faux ET faux est faux (OK)'); FSI;
+
+afficher('Test OU:');
+SI (vrai == 1) OU (vrai == 1) ALORS afficher(' -> vrai OU vrai (OK)'); FSI;
+SI (vrai == 1) OU (faux == 1) ALORS afficher(' -> vrai OU faux (OK)'); FSI;
+SI (faux == 1) OU (vrai == 1) ALORS afficher(' -> faux OU vrai (OK)'); FSI;
+SI (faux == 1) OU (faux == 1) ALORS afficher(' -> ERREUR SI: faux OU faux'); SINON afficher(' -> faux OU faux est faux (OK)'); FSI;
+
+afficher('Test NON:');
+SI NON (faux == 1) ALORS afficher(' -> NON faux (OK)'); FSI; ~ NON(0 == 1) -> NON(0) -> 1
+SI NON (vrai == 1) ALORS afficher(' -> ERREUR SI: NON vrai'); SINON afficher(' -> NON vrai est faux (OK)'); FSI; ~ NON(1 == 1) -> NON(1) -> 0
+
+afficher('Test Combinaisons Logiques:');
+~ Priorite: NON > ET > OU
+SI ((vrai == 1) OU (faux == 1)) ET (vrai == 1) ALORS afficher(' -> (vrai OU faux) ET vrai (OK)'); FSI; ~ (1 OU 0) ET 1 -> 1 ET 1 -> 1
+SI (vrai == 1) OU (faux == 1) ET (faux == 1) ALORS afficher(' -> vrai OU faux ET faux (OK)'); FSI; ~ 1 OU (0 ET 0) -> 1 OU 0 -> 1
+SI NON (faux == 1) OU (vrai == 1) ET (faux == 1) ALORS afficher(' -> NON faux OU vrai ET faux (OK)'); FSI; ~ (NON 0) OU (1 ET 0) -> 1 OU 0 -> 1
+SI NON ((faux == 1) OU (vrai == 1)) ET (vrai == 1) ALORS afficher(' -> ERREUR SI: NON (faux OU vrai) ET vrai'); SINON afficher(' -> NON (faux OU vrai) ET vrai est faux (OK)'); FSI; ~ NON(0 OU 1) ET 1 -> NON(1) ET 1 -> 0 ET 1 -> 0
+
+afficher('--- Fin Section 5 ---');
+
+
+~ ==================================
+afficher('--- Section 6: Boucle TANTQUE ---');
+compteur = 0;
+limite = 4;
+afficher('Boucle TANTQUE de 0 a 3:');
+TANTQUE compteur < limite FAIRE
+  afficher(' -> Compteur =');
+  ecrire(compteur);
+  compteur = compteur + 1.0;
+FINTQ;
+afficher('Fin TANTQUE, compteur final =');
+ecrire(compteur); ~ Doit afficher 4.0
+
+afficher('Boucle TANTQUE avec condition fausse au depart:');
+compteur_neg = 1;
+TANTQUE compteur_neg > 0 FAIRE
+  afficher(' -> ERREUR TQ: Ne devrait pas entrer dans la boucle');
+  compteur_neg = compteur_neg - 1;
+FINTQ;
+afficher('Compteur neg apres boucle (doit etre -1):');
+ecrire(compteur_neg);
+
+afficher('--- Fin Section 6 ---');
+
+
+~ ==================================
+afficher('--- Section 7: Test Final Integre ---');
+~ Un petit jeu de devinette
+secret = 42.0;
+tentative = 0.0;
+nb_essais = 0;
+
+afficher('Jeu: Devinez le nombre secret (entre 1 et 100). Vous avez 5 essais.');
+TANTQUE (tentative != secret) ET (nb_essais < 5) FAIRE
+  afficher('Entrez votre proposition:');
+  lire(tentative);
+  nb_essais = nb_essais + 1;
+  SI tentative < secret ALORS
+     afficher('Trop petit!');
+  SINON
+     SI tentative > secret ALORS
+        afficher('Trop grand!');
+     SINON
+        afficher('Bravo! Vous avez trouve!');
+     FSI;
+  FSI;
+  afficher('Nombre d essais:');
+  ecrire(nb_essais);
+FINTQ;
+
+SI tentative == secret ALORS
+  afficher('Gagne en ');
+  ecrire(nb_essais);
+  afficher(' essais!');
+SINON
+  afficher('Perdu! Le nombre etait:');
+  ecrire(secret);
+FSI;
+
+afficher('--- Fin Section 7 ---');
+
+
+~ --------------------------------------------------
+afficher('--- Fin du Test Complet ---');
+~ --------------------------------------------------

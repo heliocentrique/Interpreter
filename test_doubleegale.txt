@@ -1,0 +1,5 @@
+lire(a);
+SI a == 2 ALORS
+a = a + 2;
+FSI;
+ecrire(a);

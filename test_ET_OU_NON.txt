@@ -1,0 +1,16 @@
+vrai = 1;
+faux = 0;
+
+SI (faux == 1 OU vrai == 1) ET vrai == 1 ALORS
+  ecrire(41);
+FSI;
+
+SI faux == 1 OU (vrai == 1 ET vrai != 0) ALORS
+  ecrire(42);
+FSI;
+
+SI NON (faux == 1 OU vrai == 1) ALORS
+  ecrire(999);
+SINON
+  ecrire(43);
+FSI;

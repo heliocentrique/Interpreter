@@ -1,0 +1,79 @@
+~ Test Absolu pour l'Interpréteur INF404
+~ Vérifie les commentaires, l'affichage, les décimaux, les structures.
+
+afficher('DEMARRAGE DU TEST ABSOLU');
+
+~ Section 1: Variables et Arithmétique de base
+val1 = 100.5;
+val2 = 10.0;
+afficher('Valeurs initiales :');
+ecrire(val1);  ~ Devrait afficher 100.5
+ecrire(val2);  ~ Devrait afficher 10.0
+
+somme = val1 + val2;       ~ 110.5
+diff = val1 - val2;        ~ 90.5
+prod = val1 * val2;        ~ 1005.0
+quot = val1 / val2;        ~ 10.05
+
+afficher('Resultats arithmetiques simples :');
+ecrire(somme);
+ecrire(diff);
+ecrire(prod);
+ecrire(quot);
+
+~ Section 2: Priorités et Parenthèses
+calcul_priorite = val1 + val2 * 2.0; ~ 100.5 + (10.0 * 2.0) = 100.5 + 20.0 = 120.5
+calcul_parenthese = (val1 + val2) * 2.0; ~ (100.5 + 10.0) * 2.0 = 110.5 * 2.0 = 221.0
+
+afficher('Resultats priorites/parentheses :');
+ecrire(calcul_priorite); ~ Devrait afficher 120.5
+ecrire(calcul_parenthese); ~ Devrait afficher 221.0
+
+~ Section 3: Lecture et Affichage Chaîne/Variable
+afficher('--- Section Lire/Ecrire/Afficher ---');
+afficher('Entrez votre nombre prefere :');
+lire(nombre_prefere);
+afficher('Votre nombre prefere est :');
+ecrire(nombre_prefere); ~ Affiche le nombre entré
+
+~ Section 4: Structures Conditionnelles (SI)
+afficher('--- Section SI / Logique ---');
+test_val = 15.0;
+flag = 0; ~ Initialisation flag
+
+SI (test_val >= 10.0) ET (test_val <= 20.0) ALORS  ~ Vrai ET Vrai = Vrai
+  afficher('test_val est entre 10 et 20.');
+  flag = 1;
+SINON
+  afficher('test_val HORS de 10-20.'); ~ Ne doit pas s'afficher
+FSI; ~ Ne pas oublier le point-virgule si une instruction suit !
+
+SI (flag == 1) OU (test_val < 0.0) ALORS  ~ Vrai OU Faux = Vrai
+  afficher('Le flag est correct ou test_val negatif.');
+FSI;
+
+SI NON (flag == 0) ALORS  ~ NON(Faux) = Vrai
+  afficher('NON (flag == 0) est VRAI.');
+  ~ Test SI imbriqué
+  SI test_val == 15.0 ALORS
+     afficher('Test imbrique : test_val vaut bien 15.');
+  SINON
+     afficher('Test imbrique : erreur, test_val ne vaut pas 15.');
+  FSI;
+SINON
+  afficher('NON (flag == 0) est FAUX.'); ~ Ne doit pas s'afficher
+FSI;
+
+~ Section 5: Boucle TANTQUE
+afficher('--- Section TANTQUE ---');
+compteur = 3;
+TANTQUE compteur > 0 FAIRE
+  afficher('Compteur actuel :');
+  ecrire(compteur);
+  compteur = compteur - 1.0;
+FINTQ; ~ Point-virgule ajouté ici !
+afficher('Fin de la boucle TANTQUE. Compteur final :');
+ecrire(compteur); ~ Devrait afficher 0.0
+
+~ Section 6: Fin
+afficher('--- FIN DU TEST ABSOLU ---');

@@ -1,0 +1,1 @@
+afficher('Test avec point ok.'); ~kjfnskjlkds

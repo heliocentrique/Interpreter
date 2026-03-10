@@ -1,0 +1,61 @@
+~ Fichier de test complet pour l'interpréteur INF404
+
+afficher('--- Debut du Test ---');
+
+~ Test Arithmetique et Variables
+a = 10.5;
+b = 2.0;
+c = (a + b) * 3.0 - 5.0 / 2.0; ~ Priorités : (12.5 * 3) - 2.5 = 37.5 - 2.5 = 35.0
+afficher('Test Arithmetique :');
+ecrire(a); ~ Doit afficher 10.5
+ecrire(b); ~ Doit afficher 2.0
+ecrire(c); ~ Doit afficher 35.0
+
+~ Test Lire/Ecrire/Afficher
+afficher('Entrez une valeur pour V (ex: 99.9):');
+lire(v);                     ~ Attend une entrée utilisateur
+afficher('Vous avez entre :');
+ecrire(v);                     ~ Affiche la valeur entrée
+
+~ Test SI/ALORS/SINON et Comparaisons/Logiques
+afficher('Test SI/ALORS/SINON :');
+SI (c == 35.0) ET (a > 10.0) ALORS
+  afficher('Condition SI (ET) VRAIE');
+  resultat_si = 1;
+SINON
+  afficher('Condition SI (ET) FAUSSE'); ~ Ne devrait pas s'afficher
+  resultat_si = 0;
+FSI;
+ecrire(resultat_si); ~ Doit afficher 1
+
+SI (b <= 1.0) OU NON (a != 10.5) ALORS ~ (Faux OU NON(Faux)) = (Faux OU Vrai) = Vrai
+  afficher('Condition SI (OU/NON) VRAIE');
+  resultat_si2 = 100;
+FSI; ~ Test sans SINON
+ecrire(resultat_si2); ~ Doit afficher 100
+
+SI v < 0.0 ALORS
+  afficher('v est negatif');
+SINON
+  SI v == 0.0 ALORS
+     afficher('v est nul');
+  SINON
+     afficher('v est positif');
+  FSI;
+FSI;
+
+
+~ Test TANTQUE
+afficher('Test TANTQUE :');
+compteur = 0;
+limite = 3;
+TANTQUE compteur < limite FAIRE
+  afficher('Compteur =');
+  ecrire(compteur);
+  compteur = compteur + 1.0;
+FINTQ;
+afficher('Fin TANTQUE, compteur =');
+ecrire(compteur); ~ Doit afficher 3.0
+
+~ Test final
+afficher('--- Fin du Test ---');

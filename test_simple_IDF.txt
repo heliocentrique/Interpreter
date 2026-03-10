@@ -1,0 +1,3 @@
+~ Test simple avec identifiant
+x = 5;
+ecrire(x);

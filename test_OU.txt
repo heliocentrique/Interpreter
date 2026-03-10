@@ -1,0 +1,20 @@
+a = 1;
+b = 0;
+
+SI (a == 1) OU (a != 0) ALORS
+  ecrire(21);
+FSI;
+
+SI (a == 1) OU (b == 1) ALORS
+  ecrire(22);
+FSI;
+
+SI (b == 1) OU (a == 1) ALORS
+  ecrire(23);
+FSI;
+
+SI (b == 1) OU (b != 0) ALORS
+  ecrire(999);
+SINON
+  ecrire(24);
+FSI;

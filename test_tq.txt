@@ -1,0 +1,7 @@
+c = 0;
+l = 5;
+TANTQUE c < l FAIRE
+  c = c + 1;
+  ecrire(c);
+FINTQ;
+ecrire(c);

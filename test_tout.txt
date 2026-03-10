@@ -1,0 +1,55 @@
+secret = 58;
+tentatives = 0;
+guess = 0;
+ecrire(1000);
+
+ecrire(1100);
+lire(guess);
+tentatives = 1;
+
+TANTQUE guess != secret FAIRE
+  ecrire(2000);
+  ecrire(tentatives);
+
+  SI guess < secret ALORS
+    ecrire(2100);
+    ecrire(1);
+  SINON
+    ecrire(2200);
+    ecrire(2);
+  FSI;
+
+  SI tentatives >= 5 ALORS
+    ecrire(2300);
+    secret = guess;
+  FSI;
+
+  SI secret != guess ALORS
+     ecrire(2400);
+     lire(guess);
+     tentatives = tentatives + 1;
+  FSI;
+
+FINTQ;
+
+ecrire(3000);
+
+SI guess == secret ALORS
+  SI tentatives <= 5 ALORS
+     ecrire(3100);
+     ecrire(tentatives);
+  SINON
+     ecrire(3200);
+     ecrire(tentatives);
+  FSI;
+SINON
+  ecrire(3200);
+  ecrire(tentatives);
+FSI;
+
+
+resultatFinal = (secret * 2) + (tentatives - 1) / 2;
+ecrire(4000);
+ecrire(resultatFinal);
+
+ecrire(5000);
